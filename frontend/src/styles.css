@@ -93,3 +93,15 @@ main { padding: 2rem 1.5rem; display: grid; gap: 2rem; }
 .navegacao svg { width: 22px; height: 22px; }
 
 @media (prefers-reduced-motion: reduce) { .botao { transition: none; } }
+
+/* Mapa de salas do roteiro (esquema 2x2). */
+.mapa { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.mapa__sala {
+  min-height: 72px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem; border: 1px dashed var(--texto-suave); color: var(--texto-suave);
+}
+.mapa__sala--ativa { border: 1px solid var(--neon); color: var(--texto); }
+.mapa__sala strong {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--neon); color: #000;
+}

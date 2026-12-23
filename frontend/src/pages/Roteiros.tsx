@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { NOMES_TEMA, nomeSala } from '../data/acervo';
+import MapaSalas from '../components/MapaSalas';
 import { pedirRoteiro } from '../services/api';
 import type { DuracaoRoteiro, Roteiro, Tema } from '../types/dominio';
 
@@ -60,6 +61,7 @@ export default function Roteiros() {
           {roteiro.origem === 'local' && (
             <p className="aviso">Sem ligação ao servidor: roteiro gerado no telemóvel.</p>
           )}
+          {roteiro.obras.length > 0 && <MapaSalas obras={roteiro.obras} />}
           {roteiro.obras.length === 0 ? (
             <p className="suave">Não há obras deste tema que caibam nesse tempo.</p>
           ) : (
