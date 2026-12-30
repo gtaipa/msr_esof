@@ -37,4 +37,4 @@ dados. Quando existir sincronização (US-08), será registada num ADR próprio.
   testar IndexedDB em Vitest exige um ambiente simulado (ex.: `fake-indexeddb`).
 
 ## Estado
-Aceite
+Aceite. Implementada a 30/12/2026 em `frontend/src/services/indexedDbTreasureService.ts`.

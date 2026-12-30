@@ -2,7 +2,13 @@
 
 Guia digital para o **Museu Nacional Soares dos Reis** (Porto), desenvolvido pela nossa equipa na unidade curricular de Engenharia de Software (ESOF), Universidade Fernando Pessoa.
 
-> **Estado atual:** fase de definição concluída (marcos M0, M1 e M2). A implementação dos módulos arranca no Sprint 2. Ver [Estado do projeto](#5-estado-do-projeto).
+> **Estado atual:** marcos M0, M1 e M2 concluídos (falta o Kanban); M3 a M6 em curso. Ver [Estado do projeto](#5-estado-do-projeto) e [Como correr](#9-como-correr).
+
+## Visão do Produto
+
+Para **os visitantes do Museu Nacional Soares dos Reis (com foco em jovens, estudantes e famílias)**, que **procuram uma experiência cultural mais interativa, autónoma e envolvente**, a **App MNSR Digital** é uma **aplicação móvel gamificada e inteligente** que **transforma a visita tradicional numa jornada de descoberta dinâmica**.
+
+Ao contrário dos **audioguias tradicionais ou mapas em papel**, o nosso produto **oferece roteiros à medida do tempo e do tema escolhidos, um assistente de IA sobre as obras e uma caça ao tesouro com QR Codes, com os roteiros e a caça ao tesouro a funcionar mesmo nas zonas do museu sem internet**.
 
 ## Índice
 1. [Contexto e problema](#1-contexto-e-problema)
@@ -13,8 +19,9 @@ Guia digital para o **Museu Nacional Soares dos Reis** (Porto), desenvolvido pel
 6. [Gestão do projeto](#6-gestão-do-projeto)
 7. [Governação de IA](#7-governação-de-ia)
 8. [Stack tecnológica](#8-stack-tecnológica)
-9. [Estrutura do repositório](#9-estrutura-do-repositório)
-10. [Equipa](#10-equipa)
+9. [Como correr](#9-como-correr)
+10. [Estrutura do repositório](#10-estrutura-do-repositório)
+11. [Equipa](#11-equipa)
 
 ## 1. Contexto e problema
 O MNSR, no Palácio dos Carrancas, retém apenas **7,1%** do fluxo turístico de referência do Porto (cerca de 85.000 visitantes por ano). O público é envelhecido (62% são seniores em excursões), as visitas são curtas (42 minutos em média) e há sobrelotação das salas entre as 11h e as 15h. A App MNSR Digital transforma a visita numa experiência interativa e gamificada, que funciona mesmo sem rede dentro do palácio.
@@ -33,13 +40,13 @@ O MNSR, no Palácio dos Carrancas, retém apenas **7,1%** do fluxo turístico de
 | Módulo | O que faz |
 | --- | --- |
 | **A. Roteiros dinâmicos** | O visitante escolhe o tempo (30, 60 ou 90 min) e o tema, e recebe um roteiro com as obras por sala. Funciona offline. |
-| **B. Caça ao tesouro** | QR Codes junto às obras dão pontos e medalhas (1, 3 e 5 obras), por faixa etária. |
+| **B. Caça ao tesouro** | QR Codes junto às obras dão pontos e medalhas (1, 3 e 5 obras). |
 | **C. Assistente de IA** | Responde a perguntas sobre as obras usando só os textos oficiais do museu (RAG). |
 | **D. Afluência** | Mostra a ocupação das salas e sugere alternativas menos cheias. |
 
 ## 4. Arquitetura e modelação
 
-Três componentes, cada um com a decisão registada num ADR:
+Três componentes, cada um com a decisão registada num ADR (ver também [Arquitetura](docs/ARQUITETURA.md)):
 
 | Componente | Tecnologia | Decisão |
 | --- | --- | --- |
@@ -64,16 +71,24 @@ Mais diagramas: [classes](docs/uml/diagrama_classes.md) e [sequência (roteiro, 
 | **M0** | Repositório, README e Carta de Uso Responsável de IA | ✅ Concluído |
 | **M1** | Visão de produto, backlog com 10 User Stories, Definition of Done e Sprint Backlog | ✅ Concluído (falta ligar o Kanban) |
 | **M2** | ADR-01, ADR-02 e ADR-03 aprovados, diagrama de classes e diagramas de sequência | ✅ Concluído |
-| **M3** | Módulos A e B funcionais, com testes e cobertura | ⏳ Sprint 2 |
-| **M4** | Integração contínua e logging em JSON | ⏳ Planeado |
-| **M5** | Padrões Strategy e Observer, segurança (OWASP) e AI_LOG completo | ⏳ Planeado |
-| **M6** | Release Candidate v1.0.0-RC e defesa final | ⏳ Planeado |
+| **M3** | Módulos A e B funcionais, com testes e cobertura | ⏳ Em curso (falta o endpoint de roteiros) |
+| **M4** | Integração contínua e logging em JSON | ⏳ Em curso (CI e `/health` feitos; falta o logging) |
+| **M5** | Padrões Strategy e Observer, segurança (OWASP) e AI_LOG completo | ⏳ Em curso (análise de segurança feita; faltam os padrões nas rotas e na afluência) |
+| **M6** | Release Candidate v1.0.0-RC e defesa final | ⏳ Em curso (manual e dívida técnica feitos) |
 
 ## 6. Gestão do projeto
 * [Visão do produto](docs/vis_o_do_produto.md)
-* [Backlog e User Stories](docs/backlog_e_user_stories.md): 10 histórias com os 3 Cs, 21 cenários BDD (Given / When / Then) e tabela de rastreabilidade com os requisitos
-* [Sprint Backlog](docs/sprint_backlog.md): Sprint 1 concluído e Sprint 2 planeado, com tarefas e responsáveis
+* [Stakeholders](docs/STAKEHOLDERS.md)
+* [Matriz de rastreabilidade](docs/RASTREABILIDADE.md): requisitos, cenários BDD e testes
+* [Backlog e User Stories](docs/backlog_e_user_stories.md): 10 histórias com os 3 Cs e 23 cenários BDD (Given / When / Then)
+* [Sprint Backlog](docs/sprint_backlog.md): Sprint 1 concluído e Sprint 2 por concluir, com tarefas e responsáveis
 * [Definition of Done](docs/definition_of_done.md)
+* [Diagnóstico de bugs](docs/DIAGNOSTICO.md)
+* [Operação: logs, estado do CI e `/health`](docs/OPERACAO.md)
+* [Análise de segurança](docs/SEGURANCA.md): OWASP Top 10, STRIDE e dados de crianças
+* [Perguntas de teste do assistente de IA](docs/PERGUNTAS_IA.md)
+* [Manual de utilizador](docs/MANUAL_UTILIZADOR.md)
+* [Dívida técnica](docs/DIVIDA_TECNICA.md)
 
 ## 7. Governação de IA
 A equipa adota a filosofia *scaffold first, automate second* e compromete-se a ser transparente no uso de IA generativa. Tudo o que a IA gera é lido, testado e corrigido por nós antes de entrar no repositório.
@@ -84,10 +99,66 @@ A equipa adota a filosofia *scaffold first, automate second* e compromete-se a s
 * **Frontend:** TypeScript, React (Progressive Web App)
 * **Backend:** Java, Spring Boot
 * **Assistente de IA:** Python, FastAPI
-* **Dados:** PostgreSQL (servidor) e IndexedDB (offline, no telemóvel)
+* **Dados:** IndexedDB (offline, no telemóvel); PostgreSQL previsto para o servidor
 * **Qualidade:** JUnit, JaCoCo, PyTest, GitHub Actions
 
-## 9. Estrutura do repositório
+## 9. Como correr
+
+**Precisa de:** Git, Node.js 22.22 ou superior, Python 3.12 ou superior, Java 17 ou superior e Maven.
+
+```bash
+git clone https://github.com/gtaipa/msr_esof.git
+cd msr_esof
+```
+
+Cada componente corre num terminal próprio, a partir da pasta principal.
+
+### Frontend (PWA)
+```bash
+cd frontend
+npm install
+npm run dev        # abrir http://localhost:5173
+```
+No PowerShell, se aparecer `running scripts is disabled`, usar `npm.cmd` em vez de `npm`.
+
+### Assistente de IA (porta 8000)
+```powershell
+cd ia
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m uvicorn app.main:app --port 8000
+```
+Em Linux ou macOS, usar `.venv/bin/python`. Por omissão corre em modo `local`, sem chave de API. Ver [ia/README.md](ia/README.md).
+
+### Variáveis de ambiente
+Sem configurar nada, a app corre com o assistente em modo `local`. Para usar o Gemini, definir as variáveis no terminal **antes** de arrancar o assistente. O ficheiro `.env` não é lido automaticamente.
+
+```powershell
+$env:IA_FORNECEDOR="gemini"
+$env:GEMINI_API_KEY="<a tua chave>"
+$env:IA_MODELO_CHAT="gemini-3.5-flash-lite"   # o modelo por omissão no código foi descontinuado
+```
+
+A lista completa está em [ia/.env.example](ia/.env.example). A chave nunca vai para o Git. O frontend não precisa de variáveis; [frontend/.env.example](frontend/.env.example) permite mudar o endereço da API.
+
+### Experimentar
+- **Caça ao tesouro:** escrever o código `MNSR:OBRA:o1`.
+- **Chat IA:** perguntar "Quem fez O Desterro?".
+
+### API (porta 8080)
+```bash
+cd backend
+mvn spring-boot:run   # confirmar em http://localhost:8080/health
+```
+
+### Testes
+| Componente | Comando (dentro da pasta) |
+| --- | --- |
+| Frontend | `npm run coverage` |
+| Assistente de IA | `.venv\Scripts\python -m pytest` |
+| API | `mvn verify` |
+
+## 10. Estrutura do repositório
 
 ```
 ├── backend/   API Spring Boot
@@ -98,7 +169,5 @@ A equipa adota a filosofia *scaffold first, automate second* e compromete-se a s
     └── uml/   Diagramas de classes e de sequência
 ```
 
-> As instruções de instalação e execução ("Como correr") serão publicadas com o Incremento M3.
-
-## 10. Equipa
+## 11. Equipa
 **Equipa:** Guilherme Taipa, João Reis, José Martins e Ricardo Pereira.

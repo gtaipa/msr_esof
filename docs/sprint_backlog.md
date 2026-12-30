@@ -9,7 +9,7 @@ Objetivo: arrancar a PWA, o CI e o assistente de IA.
 * Assistente de IA com RAG (`ia/`, 45 testes, 100% de cobertura) e ADR-03.
 * Documentação de arranque: README, Carta de IA, `AI_LOG.md`, visão do produto, DoD e ADR-01.
 
-## Sprint 2 (16 a 29 de novembro de 2026): planeado
+## Sprint 2 (16 a 29 de novembro de 2026): por concluir
 
 **Objetivo:** fechar os Módulos A e B de ponta a ponta (backend + offline real), concluir os documentos do M1/M2 e preparar o M4.
 *(Datas e responsáveis são uma sugestão; a equipa deve ajustá-los.)*
@@ -26,9 +26,9 @@ Objetivo: arrancar a PWA, o CI e o assistente de IA.
 
 | ID | Tarefa | História | Responsável | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| T-01 | Implementar `ServicoTesouro` com IndexedDB (substitui `tesouroProvisorio.ts`) | US-02 / US-08 | José Martins | To Do |
-| T-02 | Testes do `ServicoTesouro` (cenários BDD da US-02) | US-02 | José Martins | To Do |
-| T-03 | Recolher os textos oficiais de 10 a 20 obras para `ia/corpus/` | US-04 | José Martins | To Do |
+| T-01 | Implementar `ServicoTesouro` com IndexedDB (substitui `tesouroProvisorio.ts`) | US-02 / US-08 | José Martins | Done |
+| T-02 | Testes do `ServicoTesouro` (cenários BDD da US-02) | US-02 | José Martins | Done |
+| T-03 | Recolher os textos oficiais de 10 a 20 obras para `ia/corpus/` | US-04 | José Martins | Done |
 | T-04 | Entidades `Obra`, `Sala`, `Roteiro` e serviço de roteiros em Java | US-01 | Guilherme Taipa | To Do |
 | T-05 | Endpoint `POST /api/roteiros` (controller REST) | US-01 | Guilherme Taipa | To Do |
 | T-06 | Testes JUnit do serviço e do controller; retirar a exclusão de `Application` do JaCoCo se for caso disso | US-01 | Guilherme Taipa | To Do |

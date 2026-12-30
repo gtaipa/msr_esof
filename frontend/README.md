@@ -38,15 +38,15 @@ npm run build      # versão de produção em dist/
 
 Se a API não responder, a app gera o roteiro no próprio telemóvel (RNF-02).
 
-## Caça ao tesouro: contrato com o Zé
+## Caça ao tesouro: contrato `ServicoTesouro`
 
-A validação dos QR Codes e o armazenamento em IndexedDB são do Zé. O frontend só usa a
-interface `ServicoTesouro` em `src/services/tesouro.ts`:
+Os ecrãs só usam a interface `ServicoTesouro`, em `src/services/tesouro.ts`:
 
 - `lerCodigoQr(texto)` → `{ valido: true, obraId }` ou `{ valido: false, motivo: 'formato' | 'desconhecido' }`
 - `registarValidacao(obraId)` → `Promise<boolean>` (false se a obra já tinha sido validada)
 - `listarValidacoes()` → `Promise<{ obraId, data }[]>`
 
-Até essa implementação existir, `src/services/tesouroProvisorio.ts` guarda tudo em memória.
-Para ligar a versão do Zé, basta trocar a linha marcada em `src/main.tsx`.
+A app usa `src/services/indexedDbTreasureService.ts` (ADR-02), ligado em `src/main.tsx`, e a
+validação do QR Code está em `src/services/qr.ts`. O `src/services/tesouroProvisorio.ts`
+(em memória) só é usado nos testes.
 Nenhum dado pessoal deve ser guardado (RNF-03).

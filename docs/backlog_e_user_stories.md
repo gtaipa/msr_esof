@@ -2,7 +2,7 @@
 
 Este documento centraliza as User Stories (US) da App MNSR Digital, estruturadas pelos "3 Cs" (**Card**, **Conversation**, **Confirmation**) e com critérios de aceitação em BDD (Gherkin: Given / When / Then).
 
-O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`). Prioridade em MoSCoW (Must / Should / Could); estimativa em pontos de história (Fibonacci). A coluna "Estado" indica o ponto da implementação em 15/11/2026.
+O quadro Kanban do GitHub Projects ainda está por criar. Prioridade em MoSCoW (Must / Should / Could); estimativa em pontos de história (Fibonacci). A coluna "Estado" indica o ponto da implementação em 30/12/2026.
 
 ## Visão geral
 
@@ -11,11 +11,11 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 | US-01 | Roteiro dinâmico por tempo e tema | A | Must | 8 | Parcial (gerador local; falta endpoint na API) |
 | US-02 | Caça ao tesouro com QR Codes (offline) | B | Must | 8 | Feito |
 | US-03 | Medalhas e descontos na loja/cafetaria | B | Should | 5 | Parcial (medalhas feitas; faltam descontos) |
-| US-04 | Assistente de IA sobre uma obra (RAG) | C | Must | 8 | Feito (corpus provisório) |
+| US-04 | Assistente de IA sobre uma obra (RAG) | C | Must | 8 | Feito |
 | US-05 | Respostas adaptadas à faixa etária | C | Should | 3 | Feito |
 | US-06 | Indicador de afluência por sala | D | Should | 5 | Por fazer |
 | US-07 | Notificação de salas alternativas e eventos | D | Could | 5 | Por fazer |
-| US-08 | Funcionamento offline e sincronização de progresso | Transversal | Must | 8 | Parcial (cache da app; falta IndexedDB e sincronização) |
+| US-08 | Funcionamento offline e sincronização de progresso | Transversal | Must | 8 | Parcial (cache da app e IndexedDB feitos; falta sincronização) |
 | US-09 | Acessibilidade universal (WCAG 2.1 AA) | Transversal | Must | 5 | Parcial (alvos de 48 px e atributos ARIA) |
 | US-10 | Privacidade e proteção de menores (RGPD) | Transversal | Must | 3 | Parcial (sem registo; falta o vault de segredos) |
 
@@ -28,8 +28,8 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 | RF-09 a RF-12 (Módulo C: assistente de IA) | US-04, US-05 | `ia/tests/` (incl. `test_anti_alucinacao.py`), `frontend/src/services/chat.test.ts` |
 | RF-13 a RF-15 (Módulo D: afluência) | US-06, US-07 | por criar |
 | RNF-01 (desempenho) | US-01, US-04 | por criar |
-| RNF-02 (offline) | US-02, US-08 | `frontend/src/test/App.test.tsx` (parcial) |
-| RNF-03 (RGPD e menores) | US-10 | por criar |
+| RNF-02 (offline) | US-02, US-08 | `indexedDbTreasureService.test.ts`, `api.test.ts` (parcial) |
+| RNF-03 (RGPD e menores) | US-10 | `indexedDbTreasureService.test.ts` (parcial) |
 | RNF-04 (acessibilidade) | US-09 | por criar |
 | RNF-05 (testes e análise estática) | Definition of Done | CI (`.github/workflows/ci.yml`) |
 
