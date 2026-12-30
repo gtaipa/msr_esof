@@ -26,8 +26,8 @@ Objetivo: arrancar a PWA, o CI e o assistente de IA.
 
 | ID | Tarefa | História | Responsável | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| T-01 | Implementar `ServicoTesouro` com IndexedDB (substitui `tesouroProvisorio.ts`) | US-02 / US-08 | José Martins | To Do |
-| T-02 | Testes do `ServicoTesouro` (cenários BDD da US-02) | US-02 | José Martins | To Do |
+| T-01 | Implementar `ServicoTesouro` com IndexedDB (substitui `tesouroProvisorio.ts`) | US-02 / US-08 | José Martins | Done |
+| T-02 | Testes do `ServicoTesouro` (cenários BDD da US-02) | US-02 | José Martins | Done |
 | T-03 | Recolher os textos oficiais de 10 a 20 obras para `ia/corpus/` | US-04 | José Martins | To Do |
 | T-04 | Entidades `Obra`, `Sala`, `Roteiro` e serviço de roteiros em Java | US-01 | Guilherme Taipa | To Do |
 | T-05 | Endpoint `POST /api/roteiros` (controller REST) | US-01 | Guilherme Taipa | To Do |

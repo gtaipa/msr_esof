@@ -28,8 +28,8 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 | RF-09 a RF-12 (Módulo C: assistente de IA) | US-04, US-05 | `ia/tests/` (incl. `test_anti_alucinacao.py`), `frontend/src/services/chat.test.ts` |
 | RF-13 a RF-15 (Módulo D: afluência) | US-06, US-07 | por criar |
 | RNF-01 (desempenho) | US-01, US-04 | por criar |
-| RNF-02 (offline) | US-02, US-08 | `frontend/src/test/App.test.tsx` (parcial) |
-| RNF-03 (RGPD e menores) | US-10 | por criar |
+| RNF-02 (offline) | US-02, US-08 | `indexedDbTreasureService.test.ts`, `api.test.ts` (parcial) |
+| RNF-03 (RGPD e menores) | US-10 | `indexedDbTreasureService.test.ts` (parcial) |
 | RNF-04 (acessibilidade) | US-09 | por criar |
 | RNF-05 (testes e análise estática) | Definition of Done | CI (`.github/workflows/ci.yml`) |
 
