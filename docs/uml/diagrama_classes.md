@@ -5,8 +5,8 @@ Substituem o diagrama anterior (`Diagrama uml.jpg`), que incluía `Visitante` e 
 
 ## 1. Domínio e serviços da PWA (`frontend/src/`)
 
-Ficheiros: `types/dominio.ts`, `data/acervo.ts`, `services/` (`api.ts`, `roteiroLocal.ts`, `tesouro.ts`, `tesouroProvisorio.ts`, `medalhas.ts`).
-O `ServicoTesouroIndexedDB` ainda não existe: está planeado no ADR-02 (tarefa T-01) e vai substituir o serviço provisório em memória.
+Ficheiros: `types/dominio.ts`, `data/acervo.ts`, `services/` (`api.ts`, `roteiroLocal.ts`, `tesouro.ts`, `tesouroProvisorio.ts`, `indexedDbTreasureService.ts`, `medalhas.ts`).
+O `ServicoTesouroIndexedDB` (`indexedDbTreasureService.ts`, ADR-02) guarda o progresso no telemóvel. A leitura do QR Code ainda vem do serviço provisório.
 
 ![Diagrama de classes: domínio e serviços](diagrama_classes_dominio.png)
 
@@ -57,7 +57,7 @@ classDiagram
         guarda em memoria
     }
     class ServicoTesouroIndexedDB {
-        planeado - ADR-02
+        guarda no telemovel - ADR-02
     }
     class ApiRoteiros {
         +pedirRoteiro(pedido) Promise~Roteiro~

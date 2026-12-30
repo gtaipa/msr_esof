@@ -106,21 +106,31 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 **Card:** Como visitante, quero escolher o nível das explicações (criança, jovem ou adulto), para receber respostas que consiga compreender.
 **Conversation:** Antes de perguntar, o utilizador escolhe a faixa etária. Não é pedida idade nem outros dados pessoais (RNF-03). O assistente ajusta a linguagem mantendo os mesmos factos: frases curtas para crianças, tom descontraído para jovens e informativo para adultos.
 **Confirmation (BDD):**
-* **Cenário:** Resposta adaptada a crianças
+* **Cenário 1:** Resposta adaptada a crianças
   * **Given** que o visitante escolheu a faixa "criança"
   * **When** pergunta sobre uma obra que está no corpus
   * **Then** a resposta usa frases curtas e palavras simples
   * **And** só contém factos presentes nos textos oficiais.
+* **Cenário 2:** Os mesmos factos para outra faixa etária
+  * **Given** que o visitante escolheu a faixa "adulto"
+  * **When** pergunta sobre uma obra que está no corpus
+  * **Then** a resposta usa um tom claro e informativo
+  * **And** apresenta os mesmos factos que apresentaria a uma criança.
 
 ## US-06: Indicador de afluência por sala
 **Card:** Como visitante, quero ver quão cheia está cada sala, para escolher onde ir sem multidões.
 **Conversation:** O sistema estima a ocupação de cada sala através da contagem de ligações Wi-Fi/Beacons e mostra um nível (baixa, média ou alta). O objetivo é aplanar o pico das 11h às 15h (máximo de 45% no pico).
 **Confirmation (BDD):**
-* **Cenário:** Mostrar a afluência atual
+* **Cenário 1:** Mostrar a afluência atual
   * **Given** que existem dados de ocupação das salas
   * **When** o visitante abre o mapa de salas
   * **Then** cada sala mostra o nível de afluência (baixa, média ou alta)
   * **And** os dados têm no máximo 1 minuto de atraso.
+* **Cenário 2:** Sala sem dados recentes
+  * **Given** que não há dados de ocupação recentes de uma sala
+  * **When** o visitante abre o mapa de salas
+  * **Then** essa sala aparece como "sem informação"
+  * **And** não é mostrado um nível desatualizado.
 
 ## US-07: Notificação de salas alternativas e eventos
 **Card:** Como visitante, quero receber avisos discretos de salas menos cheias e de eventos iminentes, para aproveitar melhor a visita.
