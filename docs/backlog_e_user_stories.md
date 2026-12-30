@@ -15,7 +15,7 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 | US-05 | Respostas adaptadas à faixa etária | C | Should | 3 | Feito |
 | US-06 | Indicador de afluência por sala | D | Should | 5 | Por fazer |
 | US-07 | Notificação de salas alternativas e eventos | D | Could | 5 | Por fazer |
-| US-08 | Funcionamento offline e sincronização de progresso | Transversal | Must | 8 | Parcial (cache da app; falta IndexedDB e sincronização) |
+| US-08 | Funcionamento offline e sincronização de progresso | Transversal | Must | 8 | Parcial (cache da app e IndexedDB feitos; falta sincronização) |
 | US-09 | Acessibilidade universal (WCAG 2.1 AA) | Transversal | Must | 5 | Parcial (alvos de 48 px e atributos ARIA) |
 | US-10 | Privacidade e proteção de menores (RGPD) | Transversal | Must | 3 | Parcial (sem registo; falta o vault de segredos) |
 

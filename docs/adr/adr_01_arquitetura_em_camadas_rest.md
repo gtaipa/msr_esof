@@ -28,7 +28,7 @@ Alternativa rejeitada: MVC tradicional do Spring Boot, mais rápido de começar,
 * **Negativas:**
   * Maior verbosidade do código, com DTOs (Data Transfer Objects) e Mappers para transportar dados entre camadas sem "contaminar" o Domínio.
   * Curva de aprendizagem inicial superior para manter a separação rigorosa de responsabilidades.
-  * A API Java ainda só tem a classe de arranque; os endpoints do Módulo A serão implementados no Sprint 2.
+  * A API Java só tem a classe de arranque e o `GET /health`; os endpoints do Módulo A ainda estão por implementar.
 
 ## Estado
 Aceite

@@ -9,7 +9,7 @@ Objetivo: arrancar a PWA, o CI e o assistente de IA.
 * Assistente de IA com RAG (`ia/`, 45 testes, 100% de cobertura) e ADR-03.
 * Documentação de arranque: README, Carta de IA, `AI_LOG.md`, visão do produto, DoD e ADR-01.
 
-## Sprint 2 (16 a 29 de novembro de 2026): planeado
+## Sprint 2 (16 a 29 de novembro de 2026): por concluir
 
 **Objetivo:** fechar os Módulos A e B de ponta a ponta (backend + offline real), concluir os documentos do M1/M2 e preparar o M4.
 *(Datas e responsáveis são uma sugestão; a equipa deve ajustá-los.)*

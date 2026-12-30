@@ -81,7 +81,7 @@ Mais diagramas: [classes](docs/uml/diagrama_classes.md) e [sequência (roteiro, 
 * [Stakeholders](docs/STAKEHOLDERS.md)
 * [Matriz de rastreabilidade](docs/RASTREABILIDADE.md): requisitos, cenários BDD e testes
 * [Backlog e User Stories](docs/backlog_e_user_stories.md): 10 histórias com os 3 Cs e 23 cenários BDD (Given / When / Then)
-* [Sprint Backlog](docs/sprint_backlog.md): Sprint 1 concluído e Sprint 2 planeado, com tarefas e responsáveis
+* [Sprint Backlog](docs/sprint_backlog.md): Sprint 1 concluído e Sprint 2 por concluir, com tarefas e responsáveis
 * [Definition of Done](docs/definition_of_done.md)
 
 ## 7. Governação de IA

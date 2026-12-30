@@ -11,6 +11,7 @@
 | Loja e cafetaria | Mais clientes através dos descontos da caça ao tesouro | Médio | Baixa |
 | Docente da unidade curricular | Cumprimento dos marcos M0 a M6 | Alto | Alta |
 
-**Interesse:** quanto o resultado do projeto importa para o stakeholder.
-**Influência:** quanto o stakeholder pode mudar as decisões do projeto.
+* **Interesse:** quanto o resultado do projeto importa para o stakeholder.
+* **Influência:** quanto o stakeholder pode mudar as decisões do projeto.
+
 Os níveis são uma avaliação da equipa.
