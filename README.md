@@ -73,7 +73,7 @@ Mais diagramas: [classes](docs/uml/diagrama_classes.md) e [sequência (roteiro, 
 | **M2** | ADR-01, ADR-02 e ADR-03 aprovados, diagrama de classes e diagramas de sequência | ✅ Concluído |
 | **M3** | Módulos A e B funcionais, com testes e cobertura | ⏳ Em curso (falta o endpoint de roteiros) |
 | **M4** | Integração contínua e logging em JSON | ⏳ Em curso (CI e `/health` feitos; falta o logging) |
-| **M5** | Padrões Strategy e Observer, segurança (OWASP) e AI_LOG completo | ⏳ Planeado |
+| **M5** | Padrões Strategy e Observer, segurança (OWASP) e AI_LOG completo | ⏳ Em curso (análise de segurança feita; faltam os padrões nas rotas e na afluência) |
 | **M6** | Release Candidate v1.0.0-RC e defesa final | ⏳ Planeado |
 
 ## 6. Gestão do projeto
@@ -85,6 +85,8 @@ Mais diagramas: [classes](docs/uml/diagrama_classes.md) e [sequência (roteiro, 
 * [Definition of Done](docs/definition_of_done.md)
 * [Diagnóstico de bugs](docs/DIAGNOSTICO.md)
 * [Operação: logs, estado do CI e `/health`](docs/OPERACAO.md)
+* [Análise de segurança](docs/SEGURANCA.md): OWASP Top 10, STRIDE e dados de crianças
+* [Perguntas de teste do assistente de IA](docs/PERGUNTAS_IA.md)
 
 ## 7. Governação de IA
 A equipa adota a filosofia *scaffold first, automate second* e compromete-se a ser transparente no uso de IA generativa. Tudo o que a IA gera é lido, testado e corrigido por nós antes de entrar no repositório.
