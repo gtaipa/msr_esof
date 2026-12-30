@@ -5,8 +5,8 @@ Substituem o diagrama anterior (`Diagrama uml.jpg`), que incluía `Visitante` e 
 
 ## 1. Domínio e serviços da PWA (`frontend/src/`)
 
-Ficheiros: `types/dominio.ts`, `data/acervo.ts`, `services/` (`api.ts`, `roteiroLocal.ts`, `tesouro.ts`, `tesouroProvisorio.ts`, `indexedDbTreasureService.ts`, `medalhas.ts`).
-O `ServicoTesouroIndexedDB` (`indexedDbTreasureService.ts`, ADR-02) guarda o progresso no telemóvel. A leitura do QR Code ainda vem do serviço provisório.
+Ficheiros: `types/dominio.ts`, `data/acervo.ts`, `services/` (`api.ts`, `roteiroLocal.ts`, `tesouro.ts`, `tesouroProvisorio.ts`, `indexedDbTreasureService.ts`, `qr.ts`, `medalhas.ts`).
+O `ServicoTesouroIndexedDB` (`indexedDbTreasureService.ts`, ADR-02) guarda o progresso no telemóvel. A validação do QR Code está em `qr.ts`.
 
 ![Diagrama de classes: domínio e serviços](diagrama_classes_dominio.png)
 

@@ -39,4 +39,9 @@ describe('US-02: progresso da caça ao tesouro em IndexedDB', () => {
     const reopened = createIndexedDbTreasureService(works);
     expect(await reopened.listarValidacoes()).toHaveLength(1);
   });
+
+  it('lê o QR Code com a validação do museu', () => {
+    const service = createIndexedDbTreasureService(works);
+    expect(service.lerCodigoQr('MNSR:OBRA:o1')).toEqual({ valido: true, obraId: 'o1' });
+  });
 });

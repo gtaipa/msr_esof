@@ -9,7 +9,7 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 | ID | História | Módulo | Prioridade | Pontos | Estado |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | US-01 | Roteiro dinâmico por tempo e tema | A | Must | 8 | Parcial (gerador local; falta endpoint na API) |
-| US-02 | Caça ao tesouro com QR Codes (offline) | B | Must | 8 | Parcial (validação em memória; falta IndexedDB) |
+| US-02 | Caça ao tesouro com QR Codes (offline) | B | Must | 8 | Feito |
 | US-03 | Medalhas e descontos na loja/cafetaria | B | Should | 5 | Parcial (medalhas feitas; faltam descontos) |
 | US-04 | Assistente de IA sobre uma obra (RAG) | C | Must | 8 | Feito (corpus provisório) |
 | US-05 | Respostas adaptadas à faixa etária | C | Should | 3 | Feito |
@@ -24,7 +24,7 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 | Requisito do enunciado | User Stories | Testes (pasta) |
 | :-- | :-- | :-- |
 | RF-01 a RF-04 (Módulo A: roteiros) | US-01 | `frontend/src/services/roteiroLocal.test.ts`, `api.test.ts` |
-| RF-05 a RF-08 (Módulo B: caça ao tesouro) | US-02, US-03 | `frontend/src/services/medalhas.test.ts`, `TesouroContext.test.tsx` |
+| RF-05 a RF-08 (Módulo B: caça ao tesouro) | US-02, US-03 | `frontend/src/services/qr.test.ts`, `indexedDbTreasureService.test.ts`, `medalhas.test.ts`, `TesouroContext.test.tsx` |
 | RF-09 a RF-12 (Módulo C: assistente de IA) | US-04, US-05 | `ia/tests/` (incl. `test_anti_alucinacao.py`), `frontend/src/services/chat.test.ts` |
 | RF-13 a RF-15 (Módulo D: afluência) | US-06, US-07 | por criar |
 | RNF-01 (desempenho) | US-01, US-04 | por criar |

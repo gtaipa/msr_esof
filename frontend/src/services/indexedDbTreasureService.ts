@@ -1,5 +1,5 @@
 import type { ServicoTesouro, Validacao } from './tesouro';
-import { criarServicoTesouroProvisorio } from './tesouroProvisorio';
+import { readQrCode } from './qr';
 
 // Caça ao tesouro com IndexedDB (ADR-02): o progresso fica no telemóvel,
 // funciona sem rede e só guarda o id da obra e a data (RNF-03).
@@ -30,11 +30,10 @@ function getStore(db: IDBDatabase, mode: IDBTransactionMode): IDBObjectStore {
 export function createIndexedDbTreasureService(knownWorks: ReadonlySet<string>): ServicoTesouro {
   // A base de dados é aberta uma vez e reutilizada.
   const database = openDatabase();
-  // A leitura do QR Code continua a ser a da versão provisória.
-  const provisional = criarServicoTesouroProvisorio(knownWorks);
 
   return {
-    lerCodigoQr: provisional.lerCodigoQr,
+    // A validação do código está em qr.ts.
+    lerCodigoQr: (text) => readQrCode(text, knownWorks),
 
     // Guarda a obra. Devolve false se ela já tinha sido validada.
     async registarValidacao(obraId) {
