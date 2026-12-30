@@ -2,7 +2,7 @@
 
 Este documento centraliza as User Stories (US) da App MNSR Digital, estruturadas pelos "3 Cs" (**Card**, **Conversation**, **Confirmation**) e com critérios de aceitação em BDD (Gherkin: Given / When / Then).
 
-O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`). Prioridade em MoSCoW (Must / Should / Could); estimativa em pontos de história (Fibonacci). A coluna "Estado" indica o ponto da implementação em 15/11/2026.
+O quadro Kanban do GitHub Projects ainda está por criar. Prioridade em MoSCoW (Must / Should / Could); estimativa em pontos de história (Fibonacci). A coluna "Estado" indica o ponto da implementação em 30/12/2026.
 
 ## Visão geral
 
@@ -11,7 +11,7 @@ O mesmo backlog está no quadro Kanban do GitHub Projects (link no `README.md`).
 | US-01 | Roteiro dinâmico por tempo e tema | A | Must | 8 | Parcial (gerador local; falta endpoint na API) |
 | US-02 | Caça ao tesouro com QR Codes (offline) | B | Must | 8 | Feito |
 | US-03 | Medalhas e descontos na loja/cafetaria | B | Should | 5 | Parcial (medalhas feitas; faltam descontos) |
-| US-04 | Assistente de IA sobre uma obra (RAG) | C | Must | 8 | Feito (corpus provisório) |
+| US-04 | Assistente de IA sobre uma obra (RAG) | C | Must | 8 | Feito |
 | US-05 | Respostas adaptadas à faixa etária | C | Should | 3 | Feito |
 | US-06 | Indicador de afluência por sala | D | Should | 5 | Por fazer |
 | US-07 | Notificação de salas alternativas e eventos | D | Could | 5 | Por fazer |

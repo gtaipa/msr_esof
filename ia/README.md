@@ -51,9 +51,9 @@ devolve `{ "resposta": "...", "encontrou": true | false, "fontes": ["O Desterro"
 
 ## O que falta
 
-- **Corpus oficial (Zé):** 10 a 20 textos do museu em `corpus/` (formato em `corpus/LEIA-ME.md`).
-  O texto atual de *O Desterro* é provisório.
-- **Perguntas de teste do Zé:** acrescentar a `tests/test_anti_alucinacao.py`.
+- **Confirmar os textos:** há 11 obras em `corpus/`, resumidas a partir do site do museu. Falta
+  confirmar cada uma na ligação indicada em `Fonte:`.
+- **Testar as perguntas com o Gemini:** ver `docs/PERGUNTAS_IA.md`.
 - **Calibrar o limiar do Gemini** (`IA_LIMIAR`, 0,65 por omissão) com essas perguntas.
 - O ficheiro `.env` não é lido automaticamente: definir as variáveis no terminal antes do `uvicorn`
   (PowerShell: `$env:IA_FORNECEDOR="gemini"; $env:GEMINI_API_KEY="..."`).
