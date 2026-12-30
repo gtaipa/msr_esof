@@ -83,6 +83,8 @@ Mais diagramas: [classes](docs/uml/diagrama_classes.md) e [sequência (roteiro, 
 * [Backlog e User Stories](docs/backlog_e_user_stories.md): 10 histórias com os 3 Cs e 23 cenários BDD (Given / When / Then)
 * [Sprint Backlog](docs/sprint_backlog.md): Sprint 1 concluído e Sprint 2 por concluir, com tarefas e responsáveis
 * [Definition of Done](docs/definition_of_done.md)
+* [Diagnóstico de bugs](docs/DIAGNOSTICO.md)
+* [Operação: logs, estado do CI e `/health`](docs/OPERACAO.md)
 
 ## 7. Governação de IA
 A equipa adota a filosofia *scaffold first, automate second* e compromete-se a ser transparente no uso de IA generativa. Tudo o que a IA gera é lido, testado e corrigido por nós antes de entrar no repositório.
