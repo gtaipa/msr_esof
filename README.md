@@ -2,7 +2,7 @@
 
 Guia digital para o **Museu Nacional Soares dos Reis** (Porto), desenvolvido pela nossa equipa na unidade curricular de Engenharia de Software (ESOF), Universidade Fernando Pessoa.
 
-> **Estado atual:** marcos M0, M1 e M2 concluídos; M3 e M4 em curso. Ver [Estado do projeto](#5-estado-do-projeto) e [Como correr](#9-como-correr).
+> **Estado atual:** marcos M0, M1 e M2 concluídos (falta o Kanban); M3 a M6 em curso. Ver [Estado do projeto](#5-estado-do-projeto) e [Como correr](#9-como-correr).
 
 ## Visão do Produto
 
@@ -74,7 +74,7 @@ Mais diagramas: [classes](docs/uml/diagrama_classes.md) e [sequência (roteiro, 
 | **M3** | Módulos A e B funcionais, com testes e cobertura | ⏳ Em curso (falta o endpoint de roteiros) |
 | **M4** | Integração contínua e logging em JSON | ⏳ Em curso (CI e `/health` feitos; falta o logging) |
 | **M5** | Padrões Strategy e Observer, segurança (OWASP) e AI_LOG completo | ⏳ Em curso (análise de segurança feita; faltam os padrões nas rotas e na afluência) |
-| **M6** | Release Candidate v1.0.0-RC e defesa final | ⏳ Planeado |
+| **M6** | Release Candidate v1.0.0-RC e defesa final | ⏳ Em curso (manual e dívida técnica feitos) |
 
 ## 6. Gestão do projeto
 * [Visão do produto](docs/vis_o_do_produto.md)
@@ -87,6 +87,8 @@ Mais diagramas: [classes](docs/uml/diagrama_classes.md) e [sequência (roteiro, 
 * [Operação: logs, estado do CI e `/health`](docs/OPERACAO.md)
 * [Análise de segurança](docs/SEGURANCA.md): OWASP Top 10, STRIDE e dados de crianças
 * [Perguntas de teste do assistente de IA](docs/PERGUNTAS_IA.md)
+* [Manual de utilizador](docs/MANUAL_UTILIZADOR.md)
+* [Dívida técnica](docs/DIVIDA_TECNICA.md)
 
 ## 7. Governação de IA
 A equipa adota a filosofia *scaffold first, automate second* e compromete-se a ser transparente no uso de IA generativa. Tudo o que a IA gera é lido, testado e corrigido por nós antes de entrar no repositório.
@@ -127,6 +129,21 @@ python -m venv .venv
 .venv\Scripts\python -m uvicorn app.main:app --port 8000
 ```
 Em Linux ou macOS, usar `.venv/bin/python`. Por omissão corre em modo `local`, sem chave de API. Ver [ia/README.md](ia/README.md).
+
+### Variáveis de ambiente
+Sem configurar nada, a app corre com o assistente em modo `local`. Para usar o Gemini, definir as variáveis no terminal **antes** de arrancar o assistente. O ficheiro `.env` não é lido automaticamente.
+
+```powershell
+$env:IA_FORNECEDOR="gemini"
+$env:GEMINI_API_KEY="<a tua chave>"
+$env:IA_MODELO_CHAT="gemini-3.5-flash-lite"   # o modelo por omissão no código foi descontinuado
+```
+
+A lista completa está em [ia/.env.example](ia/.env.example). A chave nunca vai para o Git. O frontend não precisa de variáveis; [frontend/.env.example](frontend/.env.example) permite mudar o endereço da API.
+
+### Experimentar
+- **Caça ao tesouro:** escrever o código `MNSR:OBRA:o1`.
+- **Chat IA:** perguntar "Quem fez O Desterro?".
 
 ### API (porta 8080)
 ```bash
