@@ -43,7 +43,7 @@ Os cenários estão descritos no [backlog](backlog_e_user_stories.md).
 | US-08.2 Progresso mantido ao recarregar | `offline.feature` (reabertura sem rede), `indexedDbTreasureService.test.ts` "mantém o progresso..." | ✅ |
 | US-08.3 Sincronizar ao recuperar a ligação | por implementar | ❌ |
 | US-09.1 Alto contraste | por implementar | ❌ |
-| US-09.2 Áreas de toque e leitor de ecrã | sem teste próprio | ❌ |
+| US-09.2 Áreas de toque e leitor de ecrã | `acessibilidade.feature` verifica dimensões e nomes acessíveis. Falta validar com leitor de ecrã | 🟡 |
 | US-10.1 Sem dados pessoais | `indexedDbTreasureService.test.ts` "só com o id e a data" | ✅ |
 | US-10.2 Segredos fora do cliente | job `gitleaks` no CI (só verifica o histórico Git) | 🟡 |
 
@@ -52,9 +52,9 @@ Os cenários estão descritos no [backlog](backlog_e_user_stories.md).
 | :-- | :-- | :--: |
 | `GET /health` (M4) | `HealthControllerTest.java` | ✅ |
 
-## Testes E2E locais · lotes 1 a 5
+## Testes E2E locais · lotes 1 a 6
 
-A suite tem 55 cenários (384 passos) em cada perfil (Chromium desktop e Pixel 7 emulado). Consultar o [guia de execução](../e2e/README.md).
+A suite tem 62 cenários (408 passos) em cada perfil (Chromium desktop e Pixel 7 emulado). Consultar o [guia de execução](../e2e/README.md).
 
 | Ligação | Cenários | Evidência por perfil |
 |---|---|---|
@@ -71,3 +71,4 @@ A suite tem 55 cenários (384 passos) em cada perfil (Chromium desktop e Pixel 7
 | US-04.3 | [@chat e @pwa](../e2e/features/chat.feature) | Aviso sem pedido offline e envio após recuperar a ligação. Este caso conta uma única vez |
 | US-05.1 e US-05.2 · parcial | [@US-05](../e2e/features/chat.feature) | Criança, Jovem e Adulto no pedido e resposta simulada correspondente. Não avalia a adaptação do texto pelo modelo |
 | Robustez de US-04 | [chat.test.ts](../frontend/src/services/chat.test.ts) | Sete regressões para JSON inválido, nulo, incompleto ou com tipos incorretos |
+| US-09 · RNF-04 parcial | [@acessibilidade](../e2e/features/acessibilidade.feature) | 4 casos de teclado e 3 verificações nos quatro ecrãs iniciais (nomes acessíveis, largura da página e botões e ligações de pelo menos 48 × 48 px) |

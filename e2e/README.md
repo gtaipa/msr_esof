@@ -32,6 +32,8 @@ npm run desktop -- --tags "@pwa"
 npm run android -- --tags "@pwa"
 npm run desktop -- --tags "@chat"
 npm run android -- --tags "@chat"
+npm run desktop -- --tags "@acessibilidade"
+npm run android -- --tags "@acessibilidade"
 ```
 
 Abrir `reports/desktop.html` ou `reports/android.html` no navegador. Uma falha com a página disponível inclui uma captura de ecrã no relatório. Cada execução substitui o relatório do respetivo perfil. Os relatórios ficam fora do Git.
@@ -46,8 +48,9 @@ Abrir `reports/desktop.html` ou `reports/android.html` no navegador. Uma falha c
 | [medalhas.feature](features/medalhas.feature) | 5 | Totais de pontos, limites de atribuição, medalhas bloqueadas e contagem na página inicial |
 | [offline.feature](features/offline.feature) | 5 | Arranque, navegação, mapa, QR, rejeições, progresso após fechar e reabrir e regresso da rede |
 | [chat.feature](features/chat.feature) | 14 | Campos e validação, três faixas, conversa com várias fontes e sem informação, limite, espera, seis falhas com recuperação e utilização offline |
+| [acessibilidade.feature](features/acessibilidade.feature) | 7 | Teclado, nomes acessíveis, largura da página e dimensões dos botões e ligações |
 
-Os 55 casos correspondem a 110 execuções nos dois perfis. Os exemplos de geração local usam os identificadores e tempos do catálogo de demonstração. Ao alterar o catálogo, rever a tabela e os títulos esperados em `src/fixtures/routes.ts`.
+Os 62 casos correspondem a 124 execuções nos dois perfis. Os exemplos de geração local usam os identificadores e tempos do catálogo de demonstração. Ao alterar o catálogo, rever a tabela e os títulos esperados em `src/fixtures/routes.ts`.
 
 ## Isolamento e estrutura
 
@@ -82,3 +85,7 @@ Os 14 casos `@chat` usam fixtures locais e verificam a interface e o contrato de
 O cliente assumia que qualquer JSON recebido com sucesso tinha a forma esperada e atribuía erros de sintaxe à rede. Agora valida `resposta`, `encontrou` e `fontes` e mostra indisponibilidade para JSON inválido ou incompleto. O teste envia uma nova pergunta com sucesso após cada tipo de falha.
 
 Não são necessárias chaves ou modelos externos. A suite não mede a precisão factual, a ausência de alucinações, a adequação real da linguagem, o desempenho sob carga ou a integração com os servidores Java e Python.
+
+## Acessibilidade
+
+A etiqueta `@teclado` seleciona quatro casos de navegação, escolha de roteiro e envio com Enter no tesouro e no chat. Nos quatro ecrãs iniciais, os outros três casos verificam os nomes acessíveis dos controlos, a ausência de deslocamento horizontal da página e o mínimo de 48 × 48 píxeis CSS para botões e ligações. A US-09 continua parcial. Faltam testes com um leitor de ecrã real e do modo de alto contraste.
