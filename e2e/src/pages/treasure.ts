@@ -56,4 +56,33 @@ export class Treasure {
     expect(messages).toContain('Já tinhas encontrado «O Desterro».');
     for (const page of pages) await new Treasure(page).score(1, 50);
   }
+
+  async discover(ids: string[]) {
+    for (const [index, id] of ids.entries()) {
+      await this.enter('MNSR:OBRA:' + id);
+      await expect(this.page.getByRole('heading', { name: new RegExp('^' + (index + 1) + ' de 8 obras') }))
+        .toBeVisible();
+    }
+  }
+
+  async medals(count: number, latest: string) {
+    const list = this.page.getByRole('region', { name: 'Medalhas' });
+    const names = ['Primeiro Passo', 'Explorador', 'Mestre do Museu'];
+    await expect(list.getByRole('listitem').filter({ hasText: 'Ganha!' }).locator('strong'))
+      .toHaveText(names.slice(0, count));
+    for (const [index, target] of [1, 3, 5].entries()) {
+      if (index >= count) {
+        const locked = list.getByRole('listitem').filter({ hasText: names[index] });
+        await expect(locked).toContainText('Encontra ' + target + ' obra(s)');
+      }
+    }
+    await this.feedback('Encontraste');
+    if (latest === 'nenhuma') await expect(this.status).not.toContainText('Nova medalha');
+    else await this.feedback('Nova medalha: ' + latest + '!');
+  }
+
+  async mission(count: number, medals: number) {
+    await expect(this.page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(count));
+    await expect(this.page.getByText(count + ' de 8 obras encontradas · ' + medals + ' medalha(s)')).toBeVisible();
+  }
 }
