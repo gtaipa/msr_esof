@@ -38,11 +38,17 @@ export function createIndexedDbTreasureService(knownWorks: ReadonlySet<string>):
     // Guarda a obra. Devolve false se ela já tinha sido validada.
     async registarValidacao(obraId) {
       const db = await database;
-      const saved = await waitFor(getStore(db, 'readonly').get(obraId));
-      if (saved) return false;
-
-      await waitFor(getStore(db, 'readwrite').put({ obraId, data: new Date().toISOString() }));
-      return true;
+      // add é atómico e a chave obraId é única, mesmo entre separadores.
+      return new Promise<boolean>((resolve, reject) => {
+        const store = getStore(db, 'readwrite');
+        const transaction = store.transaction;
+        transaction.oncomplete = () => resolve(true);
+        transaction.onabort = () => {
+          if (transaction.error?.name === 'ConstraintError') resolve(false);
+          else reject(transaction.error);
+        };
+        store.add({ obraId, data: new Date().toISOString() });
+      });
     },
 
     // Lê todas as obras já validadas.
