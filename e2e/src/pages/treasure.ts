@@ -8,9 +8,10 @@ export class Treasure {
   private get submit() { return this.page.getByRole('button', { name: 'Validar código' }); }
   private get status() { return this.page.getByRole('status'); }
 
-  async enter(code: string) {
+  async enter(code: string, key?: 'Enter') {
     await this.input.fill(code);
-    await this.submit.click();
+    if (key) await this.input.press(key);
+    else await this.submit.click();
   }
 
   async verifyEmpty() {

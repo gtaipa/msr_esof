@@ -28,6 +28,52 @@ export class Navigation {
     await parent.getByRole('link', { name, exact: true }).click();
   }
 
+  async byKeyboard() {
+    for (const name of ['Validar chegada', 'Escolher roteiro']) {
+      await this.page.keyboard.press('Tab');
+      await expect(this.page.getByRole('link', { name })).toBeFocused();
+    }
+    for (const name of Object.keys(paths)) {
+      await this.page.keyboard.press('Tab');
+      await expect(this.menu.getByRole('link', { name, exact: true })).toBeFocused();
+      await this.page.keyboard.press('Enter');
+      await this.verify(name);
+    }
+  }
+
+  async checkScreens(check: 'names' | 'width' | { width: number; height: number }) {
+    for (const name of Object.keys(paths)) {
+      if (name !== 'Início') await this.follow(name);
+      await this.verify(name);
+      if (check === 'width') {
+        const overflow = await this.page.evaluate(() =>
+          document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(overflow, name).toBeLessThanOrEqual(0);
+        continue;
+      }
+
+      const buttons = this.page.getByRole('button');
+      const links = this.page.getByRole('link');
+      await expect(links).toHaveCount(name === 'Início' ? 6 : 4);
+      await expect(buttons).toHaveCount(name === 'Início' ? 0 : name === 'Tesouro' ? 2 : 1);
+      const actions = buttons.or(links);
+      if (check === 'names') {
+        const fields = this.page.getByRole('textbox').or(this.page.getByRole('radio'));
+        const counts: Record<string, number> = { 'Início': 0, Roteiros: 6, Tesouro: 1, 'Chat IA': 4 };
+        await expect(fields).toHaveCount(counts[name]);
+        for (const control of await actions.or(fields).all()) await expect(control).toHaveAccessibleName(/\S/);
+      } else {
+        for (const action of await actions.all()) {
+          await expect(action).toBeVisible();
+          const box = await action.boundingBox();
+          const label = name + ' · ' + await action.innerText();
+          expect(box?.width, label).toBeGreaterThanOrEqual(check.width);
+          expect(box?.height, label).toBeGreaterThanOrEqual(check.height);
+        }
+      }
+    }
+  }
+
   async verify(name: string) {
     await expect(this.page).toHaveURL(origin + paths[name]);
     await expect(this.menu.locator('[aria-current="page"]')).toHaveText(name);

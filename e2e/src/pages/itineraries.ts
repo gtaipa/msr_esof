@@ -18,6 +18,19 @@ export class Itineraries {
     await expect(this.result).toHaveCount(0);
   }
 
+  async byKeyboard() {
+    await this.option('60 min').press('ArrowRight');
+    await expect(this.option('90 min')).toBeChecked();
+    await this.page.keyboard.press('Tab');
+    await expect(this.option('Escultura')).toBeFocused();
+    await this.page.keyboard.press('ArrowRight');
+    await expect(this.option('Pintura')).toBeChecked();
+    await this.page.keyboard.press('Tab');
+    await expect(this.page.getByRole('button', { name: 'Gerar roteiro' })).toBeFocused();
+    await this.page.keyboard.press('Enter');
+    await expect.poll(() => this.network.requests).toEqual([{ tempo: 90, tema: 'pintura' }]);
+  }
+
   async request(topic: string, minutes: number) {
     expect(topics[topic]).toBeTruthy();
     await this.option(minutes + ' min').check();

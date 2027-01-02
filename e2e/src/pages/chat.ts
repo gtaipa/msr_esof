@@ -28,10 +28,11 @@ export class Chat {
     await expect(this.radio(name)).toBeChecked();
   }
 
-  async ask(text: string) {
+  async ask(text: string, key?: 'Enter') {
     const index = await this.messages.count();
     await this.field.fill(text);
-    await this.send.click();
+    if (key) await this.field.press(key);
+    else await this.send.click();
     await expect(this.field).toHaveValue('');
     await expect(this.messages.nth(index).getByRole('paragraph'))
       .toHaveText(['Tu', text.trim().slice(0, 500)]);
