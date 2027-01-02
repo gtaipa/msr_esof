@@ -26,6 +26,19 @@ describe('perguntarIA', () => {
     expect(await perguntarIA('Olá', 'adulto', fetcher, true)).toEqual({ ok: false, erro: mensagem });
   });
 
+  it.each([
+    '{',
+    'null',
+    '{}',
+    JSON.stringify({ ...resposta, resposta: {} }),
+    JSON.stringify({ ...resposta, encontrou: 'sim' }),
+    JSON.stringify({ ...resposta, fontes: 'O Desterro' }),
+    JSON.stringify({ ...resposta, fontes: [1] }),
+  ])('assinala indisponibilidade perante uma resposta inválida: %s', async (body) => {
+    const resultado = await perguntarIA('Olá', 'adulto', async () => new Response(body), true);
+    expect(resultado).toEqual({ ok: false, erro: ERRO_INDISPONIVEL });
+  });
+
   it('trata falhas de rede', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const fetcher = vi.fn().mockRejectedValue(new TypeError('offline'));
