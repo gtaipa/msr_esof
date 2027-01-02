@@ -7,6 +7,7 @@ export const origin = 'https://mnsr.test';
 
 export class Network {
   mode = '';
+  offline = false;
   requests: unknown[] = [];
   unexpected: string[] = [];
 
@@ -19,12 +20,17 @@ export class Network {
         return ['/' + relative(root, path).split(sep).join('/'), path] as const;
       }));
 
+    context.on('request', request => {
+      if (request.url() === origin + '/api/roteiros' && request.method() === 'POST')
+        this.requests.push(request.postDataJSON());
+    });
     await context.route('**/*', async route => {
+      // Playwright can fulfil requests even in offline mode, including API calls.
+      if (this.offline) return route.abort('internetdisconnected');
       const request = route.request();
       const url = new URL(request.url());
       if (url.origin === origin && url.pathname === '/api/roteiros' && request.method() === 'POST') {
         const body = request.postDataJSON();
-        this.requests.push(body);
         switch (this.mode) {
           case 'falha de rede': return route.abort('internetdisconnected');
           case '503': return route.fulfill({ status: 503 });

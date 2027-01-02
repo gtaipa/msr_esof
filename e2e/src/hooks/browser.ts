@@ -1,6 +1,6 @@
 import { Treasure } from '../pages/treasure';
 import { After, AfterAll, Before, BeforeAll, Status, World, setDefaultTimeout, setWorldConstructor } from '@cucumber/cucumber';
-import { chromium, devices, expect, type Browser, type Page } from '@playwright/test';
+import { chromium, devices, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { Network } from '../helpers/network';
 import { Navigation } from '../pages/navigation';
 import { Itineraries } from '../pages/itineraries';
@@ -11,6 +11,14 @@ export class Visitor extends World<{ device: string }> {
   navigation!: Navigation;
   treasure!: Treasure;
   itineraries!: Itineraries;
+
+  async openPage(context: BrowserContext) {
+    this.page = await context.newPage();
+    this.page.setDefaultTimeout(7_000);
+    this.navigation = new Navigation(this.page);
+    this.treasure = new Treasure(this.page);
+    this.itineraries = new Itineraries(this.page, this.network);
+  }
 }
 
 let browser: Browser;
@@ -19,15 +27,12 @@ setDefaultTimeout(20_000);
 
 BeforeAll(async () => { browser = await chromium.launch(); });
 
-Before(async function (this: Visitor) {
+Before(async function (this: Visitor, { pickle }) {
+  const pwa = pickle.tags.some(tag => tag.name === '@pwa');
   const options = this.parameters.device === 'android' ? devices['Pixel 7'] : devices['Desktop Chrome'];
-  const context = await browser.newContext({ ...options, locale: 'pt-PT', serviceWorkers: 'block' });
-  this.page = await context.newPage();
-  this.page.setDefaultTimeout(7_000);
+  const context = await browser.newContext({ ...options, locale: 'pt-PT', serviceWorkers: pwa ? 'allow' : 'block' });
   await this.network.install(context);
-  this.navigation = new Navigation(this.page);
-  this.treasure = new Treasure(this.page);
-  this.itineraries = new Itineraries(this.page, this.network);
+  await this.openPage(context);
 });
 
 After(async function (this: Visitor, { result }) {
