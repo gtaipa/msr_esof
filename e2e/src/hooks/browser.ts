@@ -1,3 +1,4 @@
+import { Treasure } from '../pages/treasure';
 import { After, AfterAll, Before, BeforeAll, Status, World, setDefaultTimeout, setWorldConstructor } from '@cucumber/cucumber';
 import { chromium, devices, expect, type Browser, type Page } from '@playwright/test';
 import { Network } from '../helpers/network';
@@ -8,6 +9,7 @@ export class Visitor extends World<{ device: string }> {
   page!: Page;
   network = new Network();
   navigation!: Navigation;
+  treasure!: Treasure;
   itineraries!: Itineraries;
 }
 
@@ -24,6 +26,7 @@ Before(async function (this: Visitor) {
   this.page.setDefaultTimeout(7_000);
   await this.network.install(context);
   this.navigation = new Navigation(this.page);
+  this.treasure = new Treasure(this.page);
   this.itineraries = new Itineraries(this.page, this.network);
 });
 

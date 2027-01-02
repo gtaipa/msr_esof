@@ -34,7 +34,7 @@ export class Network {
             return route.fulfill({ json: response(body.tempo, body.tema, this.mode === 'lista vazia') });
         }
       }
-      const path = assets.get(url.pathname === '/' ? '/index.html' : url.pathname);
+      const path = assets.get(request.isNavigationRequest() && ['/', '/tesouro', '/roteiros', '/chat'].includes(url.pathname) ? '/index.html' : url.pathname);
       if (url.origin === origin && path && request.method() === 'GET') return route.fulfill({ path });
       this.unexpected.push(request.method() + ' ' + url.pathname);
       await route.abort();
