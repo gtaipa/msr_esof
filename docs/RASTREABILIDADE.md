@@ -51,3 +51,14 @@ Os cenários estão descritos no [backlog](backlog_e_user_stories.md).
 | Funcionalidade | Teste | Estado |
 | :-- | :-- | :--: |
 | `GET /health` (M4) | `HealthControllerTest.java` | ✅ |
+
+## Testes E2E locais · navegação e roteiros
+
+O estado acima mantém a evidência já verificada. A execução em Chromium desktop e Pixel 7 emulado está pendente. Consultar o [guia de execução](../e2e/README.md).
+
+| Ligação | Cenários | Evidência prevista por perfil |
+|---|---|---|
+| Navegação transversal | [@navegacao](../e2e/features/navegacao.feature) | 4 casos de missão, atalhos, URL, conteúdo e separador ativo |
+| RF-01 a RF-04 · US-01.1 | [@roteiros](../e2e/features/roteiros.feature) | Seleção inicial, pedidos por tema, lista, tempos, ordem do mapa, ausência de obras e substituição do resultado. A API é simulada |
+| US-01.2 · RNF-02 parcial | [@US-01.2](../e2e/features/roteiros.feature) | 9 combinações com falha de rede. Também há cenários de HTTP 503 e resposta incompleta em @roteiros. Não cobre o arranque offline |
+| Robustez de US-01 | [api.test.ts](../frontend/src/services/api.test.ts) | Vitest verificou uma resposta válida e três respostas HTTP 200 incompletas |
