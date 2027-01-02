@@ -52,13 +52,16 @@ Os cenários estão descritos no [backlog](backlog_e_user_stories.md).
 | :-- | :-- | :--: |
 | `GET /health` (M4) | `HealthControllerTest.java` | ✅ |
 
-## Testes E2E locais · navegação e roteiros
+## Testes E2E locais · navegação, roteiros e caça ao tesouro
 
-O estado acima mantém a evidência já verificada. A execução em Chromium desktop e Pixel 7 emulado está pendente. Consultar o [guia de execução](../e2e/README.md).
+O estado acima mantém a evidência já verificada. Passaram 36 cenários (193 passos) em cada perfil (Chromium desktop e Pixel 7 emulado). Consultar o [guia de execução](../e2e/README.md).
 
-| Ligação | Cenários | Evidência prevista por perfil |
+| Ligação | Cenários | Evidência por perfil |
 |---|---|---|
 | Navegação transversal | [@navegacao](../e2e/features/navegacao.feature) | 4 casos de missão, atalhos, URL, conteúdo e separador ativo |
 | RF-01 a RF-04 · US-01.1 | [@roteiros](../e2e/features/roteiros.feature) | Seleção inicial, pedidos por tema, lista, tempos, ordem do mapa, ausência de obras e substituição do resultado. A API é simulada |
 | US-01.2 · RNF-02 parcial | [@US-01.2](../e2e/features/roteiros.feature) | 9 combinações com falha de rede. Também há cenários de HTTP 503 e resposta incompleta em @roteiros. Não cobre o arranque offline |
 | Robustez de US-01 | [api.test.ts](../frontend/src/services/api.test.ts) | Vitest verificou uma resposta válida e três respostas HTTP 200 incompletas |
+| US-02.1 e US-02.2 | [@tesouro](../e2e/features/tesouro.feature) | Código escrito, QR descodificado por vídeo simulado, câmara recusada, espaços, códigos inválidos e obra desconhecida |
+| US-02.3 e US-08.2 | [@tesouro](../e2e/features/tesouro.feature) e [Vitest](../frontend/src/services/indexedDbTreasureService.test.ts) | Recarga e duplicação em dois separadores. Apenas uma validação aceite |
+| US-03.1 | [@medalhas](../e2e/features/medalhas.feature) | 5 exemplos com 50, 80, 100, 120 e 150 pontos. Atribuição na 1.ª, 3.ª e 5.ª obras e progresso no início |
