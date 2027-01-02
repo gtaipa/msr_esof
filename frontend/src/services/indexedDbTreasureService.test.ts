@@ -32,6 +32,14 @@ describe('US-02: progresso da caça ao tesouro em IndexedDB', () => {
     expect(await service.listarValidacoes()).toHaveLength(1);
   });
 
+  it('aceita só uma de duas leituras simultâneas da mesma obra', async () => {
+    const first = createIndexedDbTreasureService(works);
+    const second = createIndexedDbTreasureService(works);
+    const results = await Promise.all([first.registarValidacao('o1'), second.registarValidacao('o1')]);
+    expect(results.sort()).toEqual([false, true]);
+    expect(await first.listarValidacoes()).toHaveLength(1);
+  });
+
   it('mantém o progresso depois de recarregar a app (RNF-02)', async () => {
     await createIndexedDbTreasureService(works).registarValidacao('o2');
 

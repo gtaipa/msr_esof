@@ -16,6 +16,14 @@ export const ERRO_SEM_REDE = 'O assistente precisa de internet. Liga-te ao Wi-Fi
 export const ERRO_INDISPONIVEL = 'O assistente está indisponível neste momento. Tenta mais tarde.';
 export const ERRO_PERGUNTA = 'Não consegui perceber a pergunta. Escreve-a de outra forma.';
 
+function respostaValida(dados: unknown): dados is RespostaIA {
+  return typeof dados === 'object' && dados !== null
+    && 'resposta' in dados && typeof dados.resposta === 'string'
+    && 'encontrou' in dados && typeof dados.encontrou === 'boolean'
+    && 'fontes' in dados && Array.isArray(dados.fontes)
+    && dados.fontes.every((fonte: unknown) => typeof fonte === 'string');
+}
+
 export async function perguntarIA(
   pergunta: string,
   faixaEtaria: FaixaEtaria,
@@ -32,8 +40,11 @@ export async function perguntarIA(
     });
     if (resposta.status === 422) return { ok: false, erro: ERRO_PERGUNTA };
     if (!resposta.ok) return { ok: false, erro: ERRO_INDISPONIVEL };
-    return { ok: true, dados: (await resposta.json()) as RespostaIA };
+    const dados: unknown = await resposta.json();
+    if (!respostaValida(dados)) return { ok: false, erro: ERRO_INDISPONIVEL };
+    return { ok: true, dados };
   } catch (erro) {
+    if (erro instanceof SyntaxError) return { ok: false, erro: ERRO_INDISPONIVEL };
     console.warn('[chat] falha de rede:', erro);
     return { ok: false, erro: ERRO_SEM_REDE };
   }

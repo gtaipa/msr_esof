@@ -24,4 +24,19 @@ describe('pedirRoteiro', () => {
     expect(r.origem).toBe('local');
     expect(r.obras.length).toBeGreaterThan(0);
   });
+
+  it('aceita as obras de uma resposta válida', async () => {
+    const obra = { id: 'teste', titulo: 'Luz', autor: 'Museu', salaId: 's4', minutos: 8, tema: 'escultura', pontos: 10 };
+    const body = { id: 'r2', nome: 'API', tempo: 60, minutosTotais: 8, obras: [obra] };
+    const result = await pedirRoteiro(pedido, async () => Response.json(body));
+    expect(result).toEqual({ ...body, origem: 'api' });
+  });
+
+  it.each([null, {}, { id: 'r1', nome: 'API', tempo: 60, minutosTotais: 0, obras: [null] }])(
+    'gera localmente quando a resposta 200 está incompleta (%j)', async (body) => {
+      const result = await pedirRoteiro(pedido, async () => Response.json(body));
+      expect(result.origem).toBe('local');
+      expect(result.obras.length).toBeGreaterThan(0);
+    },
+  );
 });

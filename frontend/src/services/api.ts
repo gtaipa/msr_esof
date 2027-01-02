@@ -15,6 +15,14 @@ export async function pedirRoteiro(pedido: PedidoRoteiro, fetcher: typeof fetch 
     });
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     const roteiro = (await resposta.json()) as Omit<Roteiro, 'origem'>;
+    // Um HTTP 200 pode trazer JSON incompleto. O mapa e a lista precisam destes campos.
+    if (!roteiro || typeof roteiro.nome !== 'string' ||
+        !Number.isFinite(roteiro.minutosTotais) || !Array.isArray(roteiro.obras) ||
+        !roteiro.obras.every(obra => obra && typeof obra.id === 'string' &&
+          typeof obra.titulo === 'string' && typeof obra.autor === 'string' &&
+          typeof obra.salaId === 'string' && Number.isFinite(obra.minutos))) {
+      throw new Error('Resposta de roteiro inválida');
+    }
     return { ...roteiro, origem: 'api' };
   } catch (erro) {
     console.warn('[roteiros] API indisponível, a gerar localmente:', erro);

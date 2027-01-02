@@ -1,0 +1,17 @@
+{
+  "name": "mnsr-e2e",
+  "private": true,
+  "scripts": {
+    "build": "tsc && npm --prefix ../frontend run build",
+    "test": "npm run build && npm run desktop && npm run android",
+    "desktop": "cucumber-js -p desktop",
+    "android": "cucumber-js -p android",
+    "check": "tsc && cucumber-js -p check --dry-run"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "12.2.0",
+    "@playwright/test": "1.60.0",
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
+  }
+}
