@@ -1,3 +1,4 @@
+import { Chat } from '../pages/chat';
 import { Treasure } from '../pages/treasure';
 import { After, AfterAll, Before, BeforeAll, Status, World, setDefaultTimeout, setWorldConstructor } from '@cucumber/cucumber';
 import { chromium, devices, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
@@ -10,6 +11,7 @@ export class Visitor extends World<{ device: string }> {
   network = new Network();
   navigation!: Navigation;
   treasure!: Treasure;
+  chat!: Chat;
   itineraries!: Itineraries;
 
   async openPage(context: BrowserContext) {
@@ -17,6 +19,7 @@ export class Visitor extends World<{ device: string }> {
     this.page.setDefaultTimeout(7_000);
     this.navigation = new Navigation(this.page);
     this.treasure = new Treasure(this.page);
+    this.chat = new Chat(this.page, this.network.chat);
     this.itineraries = new Itineraries(this.page, this.network);
   }
 }
@@ -44,6 +47,7 @@ After(async function (this: Visitor, { result }) {
     }
     expect(this.network.unexpected).toEqual([]);
   } finally {
+    this.network.chat.release?.();
     await this.page.context().close();
   }
 });

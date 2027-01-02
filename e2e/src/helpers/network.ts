@@ -1,3 +1,4 @@
+import { ChatApi } from './chat';
 import { readdirSync } from 'node:fs';
 import { resolve, relative, sep } from 'node:path';
 import type { BrowserContext } from '@playwright/test';
@@ -8,6 +9,7 @@ export const origin = 'https://mnsr.test';
 export class Network {
   mode = '';
   offline = false;
+  chat = new ChatApi();
   requests: unknown[] = [];
   unexpected: string[] = [];
 
@@ -21,6 +23,7 @@ export class Network {
       }));
 
     context.on('request', request => {
+      if (new URL(request.url()).pathname === '/api/ia/chat') this.chat.requests.push(request);
       if (request.url() === origin + '/api/roteiros' && request.method() === 'POST')
         this.requests.push(request.postDataJSON());
     });
@@ -29,6 +32,8 @@ export class Network {
       if (this.offline) return route.abort('internetdisconnected');
       const request = route.request();
       const url = new URL(request.url());
+      if (request.url() === origin + '/api/ia/chat' && request.method() === 'POST')
+        return this.chat.respond(route);
       if (url.origin === origin && url.pathname === '/api/roteiros' && request.method() === 'POST') {
         const body = request.postDataJSON();
         switch (this.mode) {
